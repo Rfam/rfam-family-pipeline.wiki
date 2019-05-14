@@ -10,7 +10,7 @@
 ### Changes to Perl code required to get info on seed sequences into rfmake output files (`outlist`, `species`, `taxinfo` etc.) files, so curators see their info alongside Rfamseq-Genomes hits:
   1. `SEEDTBLOUT` and `SEEDSCORES` added to SVN files
   2. `rfsearch.pl` now searches fasta-ized version of `SEED` in addition to Rfamseq-Genomes and reversed db
-  3. `rfmake.pl` and related code now generates `SEEDTBLOUT` and `SEEDSCORES`
+  3. `rfmake.pl` now outputs `SEEDTBLOUT` and `SEEDSCORES`
   4. sequence taxonomic information for `SEED` seqs is looked up in RfamLive `rfamseq` and `taxonomy` tables, and if not found, fetched from GenBank and NCBI taxonomy (`Bio::Rfam::FamilyIO::fetch_seed_sequence_info()`)
 
 ### Changes to RfamLive updates to maintain information on seed sequences not in Rfamseq-Genomes:
