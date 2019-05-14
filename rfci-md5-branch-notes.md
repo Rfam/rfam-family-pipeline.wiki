@@ -1,0 +1,14 @@
+# In rfci-md5 branch: `SEED` sequences do not need to be in the Rfamseq-Genomes sequence database
+
+## `SEED` sequences `S` must have name in `<name>/<start>-<end>` format and satisfy one or more of:
+  1. `<name>` exists in Rfamseq-Genomes and md5 matches. 
+  2. `<name>` exists as valid `accession.version` in GenBank and md5 matches.
+  3. `<name>` exists as valid `URS_taxid` in RNAcentral and md5 matches.
+
+where 'md5 matches' means md5 of sequence `S` is identical to md5 of subsequence of `<name>` from `<start>` to `<end>` from relevant DB. This is checked by fetching subsequence from DB and calculating md5, and comparing to calculated md5 of unaligned `S` from `SEED` file.
+
+* To get info on seed sequences into rfmake output files (`outlist`, `species`, `taxinfo` etc.) files, so curators see their info alongside Rfamseq-Genomes hits:
+  - `SEEDTBLOUT` and `SEEDSCORES` added to SVN files
+  - `rfsearch.pl` now searches fasta-ized version of `SEED` in addition to Rfamseq-Genomes and reversed db
+  - `rfmake.pl` and related code now generates `SEEDTBLOUT` and `SEEDSCORES`
+  - sequence taxonomic information for `SEED` seqs is looked up in RfamLive `rfamseq` and `taxonomy` tables, and if not found, fetched from GenBank and NCBI taxonomy
