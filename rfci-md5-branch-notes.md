@@ -11,7 +11,7 @@
   1. `SEEDTBLOUT` and `SEEDSCORES` added to SVN files
   2. `rfsearch.pl` now searches fasta-ized version of `SEED` in addition to Rfamseq-Genomes and reversed db
   3. `rfmake.pl` now outputs `SEEDTBLOUT` and `SEEDSCORES`
-  4. sequence taxonomic information for `SEED` seqs is looked up in RfamLive `rfamseq` and `taxonomy` tables, and if not found, fetched from GenBank and NCBI taxonomy (`Bio::Rfam::FamilyIO::fetch_seed_sequence_info()`)
+  4. sequence taxonomic information for seed seqs is looked up in RfamLive `rfamseq` and `taxonomy` tables, and if not found, fetched from GenBank and NCBI taxonomy (`Bio::Rfam::FamilyIO::fetch_seed_sequence_info()`)
 
 ### Changes to RfamLive updates to maintain information on seed sequences not in Rfamseq-Genomes:
   1. rfci.pl triggers the following updates
