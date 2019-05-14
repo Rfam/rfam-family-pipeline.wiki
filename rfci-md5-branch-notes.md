@@ -1,6 +1,6 @@
-## In rfci-md5 branch: `SEED` sequences do not need to be in the Rfamseq-Genomes sequence database
+## In rfci-md5 branch: Seed sequences do not need to be in the Rfamseq-Genomes sequence database
 
-### `SEED` sequences `S` must have name in `<name>/<start>-<end>` format and satisfy one or more of:
+### Seed sequences `S` must have name in `<name>/<start>-<end>` format and satisfy one or more of:
   1. `<name>` exists in Rfamseq-Genomes and md5 matches. 
   2. `<name>` exists as valid `accession.version` in GenBank and md5 matches.
   3. `<name>` exists as valid `URS_taxid` in RNAcentral and md5 matches.
