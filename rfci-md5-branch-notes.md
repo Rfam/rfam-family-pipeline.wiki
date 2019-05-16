@@ -24,11 +24,16 @@
   1. `rfco.pl` checkout family from SVN without `SEEDSCORES` and `SEEDTBLOUT`; this requires using a temporary subroutine: `Bio::Rfam::FamilyIO::loadRfamFromLocalFile_preSEED` to be called by `rfco.pl` so it doesn't try to check-out `SEEDSCORES` and `SEEDTBLOUT` which do not yet exist.
   2. run `rfsearch.pl` to get new `TBLOUT`, `REVTBLOUT` and `SEEDTBLOUT` files
   3. run `rfmake.pl` (using current GA??) to create `SCORES` and `SEEDSCORES`
-  4. rfci.pl commit family (including `SEEDSCORES` and `SEEDTBLOUT`) and have it update RfamLive tables: `seed_region`, `taxonomy`, `rfamseq`, `rnacentral_matches` as above. 
-    * verify that this updates tables in RfamLive correctly
+  4. rfci.pl commit family (including `SEEDSCORES` and `SEEDTBLOUT`) and have it update RfamLive tables `seed_region`, `taxonomy`, `rfamseq`, and `rnacentral_matches` as above. Verify that this updates tables in RfamLive correctly.
 
 ### After updating all families:
 1. Remove `Bio::Rfam::FamilyIO::loadRfamFromLocalFile_preSEED` subroutine and replace calls to it with calls to `loadRfamFromLocalFile`.
 2. Checkout some test families and 
    * Verify `rfco.pl` checks out `SEEDSCORES` and `SEEDTBLOUT`
    * Verify `rfmake.pl` makes `seedoutlist` and `seedspecies` without needing to run `rfsearch.pl` first
+
+### Notes/Questions
+  1. Do we use current GA when rerunning `rfmake.pl` for all families?
+  2. I think it makes sense to test it all out by updating a few families all the way, before embarking on all families. This will require using the `loadRfamFromLocalFile_preSEED` for those test families, and then removing it to test `rfco.pl` after the update.
+  3. At what point do we merge the `rfci-md5` branch with `master`?
+  4. How do we make sure RfamLive is not screwed up? At what point do I stop testing on Rfam-dev?
