@@ -1,24 +1,34 @@
-## In rfci-md5 branch: Seed sequences do not need to be in the Rfamseq-Genomes sequence database
+## 'Independent seeds': in rfci-md5 branch, seed sequences do not need to be in the Rfamseq-Genomes sequence database
 
 ### Seed sequences `S` must have name in `<name>/<start>-<end>` format and satisfy one or more of:
   1. `<name>` exists in Rfamseq-Genomes and md5 matches. 
   2. `<name>` exists as valid `accession.version` in GenBank and md5 matches.
   3. `<name>` exists as valid `URS_taxid` in RNAcentral and md5 matches.
   
-  - where 'md5 matches' means md5 of sequence `S` is identical to md5 of subsequence of `<name>` from `<start>` to `<end>` from relevant DB. This is checked by fetching subsequence from DB and calculating md5, and comparing to calculated md5 of unaligned `S` from `SEED` file.
+  - where 'md5 matches' means md5 of sequence `S` is identical to md5 of subsequence of `<name>` from `<start>` to `<end>` from relevant DB. This is checked by fetching subsequence from DB and calculating md5, and comparing to calculated md5 of unaligned `S` from `SEED` file. Further for `S` RNAcentral matches, `<start>` must be `1` and `<end>` must be `L` where `L` is the length of the sequence (TODO: check that this is enforced in the code)
 
 ### Changes to Perl code required to get info on seed sequences into rfmake output files (`outlist`, `species`, `taxinfo` etc.) files, so curators see seed seq info alongside Rfamseq-Genomes hits:
   1. `SEEDTBLOUT` and `SEEDSCORES` added to SVN files
   2. `rfsearch.pl` now searches fasta-ized version of `SEED` in addition to Rfamseq-Genomes and reversed db
   3. `rfmake.pl` now outputs `SEEDTBLOUT` and `SEEDSCORES`, containting seed seq taxonomic info from RfamLive `rfamseq` and `taxonomy` tables if `S` exists there, or fetched from GenBank DB and NCBI taxonomy DB if not. `Bio::Rfam::FamilyIO::fetch_seed_sequence_info()`)
 
-### Changes to RfamLive updates by rfci.pl for family `F` to maintain information on seed sequences `S` with tax id (`ncbi_id`) `T` not in Rfamseq-Genomes:
+### Changes to RfamLive updates by `rfci.pl` for family `F` to maintain information on seed sequences `S` with tax id (`ncbi_id`) `T` not in Rfamseq-Genomes:
  1. `seed_regions` table is updated by removing all entries for `rfam_acc F` and then adding them back (`search->delete()` then `populate()`)
  2. `rfamseq` table is updated by adding new `S` with `<name>` not yet in table (`populate()`); `S` already in `rfamseq` are not modified
- 3. `taxonomy` table is updated by adding new `T`(`populate()`); `T` already in `taxonomy` are not modified; Importantly, `T` here is the tax id fetched from the GenBank xml for `S` (`db_xref/taxon:<T>`), and it is possible that when information for `T` is fetched from NCBI taxonomy that the db entry for `T2 != T` is fetched - this will occur if `T` has been merged with `T2` in the NCBI taxonomy database (example as of writing: `T`=9478` and `T2=1868482`)
+ 3. `taxonomy` table is updated by adding new `T`(`populate()`); `T` already in `taxonomy` are not modified. *Importantly, `T` here is the tax id fetched from the GenBank xml for `S` (`db_xref/taxon:<T>`), and it is possible that when information for `T` is fetched from NCBI taxonomy that the db entry for `T2 != T` is fetched - this will occur if `T` has been merged with `T2` in the NCBI taxonomy database (example as of writing: `T=9478` and `T2=1868482`)
  4. `rnacentral_matches` is always updated for all seed seqs (`update_or_create()') by checking via md5 if an exact match exists in RNAcentral
  
+### Updating families for 'independent seeds' approach:
+#'Independent seeds' requires addition of the `SEEDTBLOUT` and `SEEDSCORES` files to SVN, which are created by running `rfsearch.pl` and then `rfmake.pl`. Steps for doing that for each family:
 
-     
+  1. `rfco.pl` checkout family from SVN without `SEEDSCORES` and `SEEDTBLOUT`; this requires using a temporary subroutine: `Bio::Rfam::FamilyIO::loadRfamFromLocalFile_preSEED` to be called by `rfco.pl` so it doesn't try to check-out `SEEDSCORES` and `SEEDTBLOUT` which do not yet exist.
+  2. run `rfsearch.pl` to get new `TBLOUT`, `REVTBLOUT` and `SEEDTBLOUT` files
+  3. run `rfmake.pl` (using current GA??) to create `SCORES` and `SEEDSCORES`
+  4. rfci.pl commit family (including `SEEDSCORES` and `SEEDTBLOUT`) and have it update RfamLive tables: `seed_region`, `taxonomy`, `rfamseq`, `rnacentral_matches` as above. 
+    * verify that this updates tables in RfamLive correctly
 
-TO BE COMPLETED
+### After updating all families:
+1. Remove `Bio::Rfam::FamilyIO::loadRfamFromLocalFile_preSEED` subroutine and replace calls to it with calls to `loadRfamFromLocalFile`.
+2. Checkout some test families and 
+   * Verify `rfco.pl` checks out `SEEDSCORES` and `SEEDTBLOUT`
+   * Verify `rfmake.pl` makes `seedoutlist` and `seedspecies` without needing to run `rfsearch.pl` first
