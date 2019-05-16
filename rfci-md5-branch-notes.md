@@ -12,10 +12,10 @@
   2. `rfsearch.pl` now searches fasta-ized version of `SEED` in addition to Rfamseq-Genomes and reversed db
   3. `rfmake.pl` now outputs `SEEDTBLOUT` and `SEEDSCORES`, containting seed seq taxonomic info from RfamLive `rfamseq` and `taxonomy` tables if `S` exists there, or fetched from GenBank DB and NCBI taxonomy DB if not. `Bio::Rfam::FamilyIO::fetch_seed_sequence_info()`)
 
-### Changes to RfamLive updates by rfci.pl to maintain information on seed sequences not in Rfamseq-Genomes:
- 1. `seed_regions` table is updated for all seed seqs (`search->delete()` then `populate()`)
- 2. `rfamseq` table is updated by adding new `S` with `<name>` not yet in table (`populate()`)
- 3. `taxonomy` table is always updated for all taxid for all seed seqs (`update_or_create()`)
+### Changes to RfamLive updates by rfci.pl for family `F` to maintain information on seed sequences `S` with tax id (`ncbi_id`) `T` not in Rfamseq-Genomes:
+ 1. `seed_regions` table is updated by removing all entries for `rfam_acc F` and then adding them back (`search->delete()` then `populate()`)
+ 2. `rfamseq` table is updated by adding new `S` with `<name>` not yet in table (`populate()`); `S` already in `rfamseq` are not modified
+ 3. `taxonomy` table is updated by adding new `T`(`populate()`); `T` already in `taxonomy` are not modified; Importantly, `T` here is the tax id fetched from the GenBank xml for `S` (`db_xref/taxon:<T>`), and it is possible that when information for `T` is fetched from NCBI taxonomy that the db entry for `T2 != T` is fetched - this will occur if `T` has been merged with `T2` in the NCBI taxonomy database (example as of writing: `T`=9478` and `T2=1868482`)
  4. `rnacentral_matches` is always updated for all seed seqs (`update_or_create()') by checking via md5 if an exact match exists in RNAcentral
  
 
