@@ -19,7 +19,7 @@
  4. `rnacentral_matches` is always updated for all seed seqs (`update_or_create()') by checking via md5 if an exact match exists in RNAcentral
  
 ### Updating families for 'independent seeds' approach:
-#'Independent seeds' requires addition of the `SEEDTBLOUT` and `SEEDSCORES` files to SVN, which are created by running `rfsearch.pl` and then `rfmake.pl`. Steps for doing that for each family:
+'Independent seeds' requires addition of the `SEEDTBLOUT` and `SEEDSCORES` files to SVN, which are created by running `rfsearch.pl` and then `rfmake.pl`. Steps for doing that for each family:
 
   1. `rfco.pl` checkout family from SVN without `SEEDSCORES` and `SEEDTBLOUT`; this requires using a temporary subroutine: `Bio::Rfam::FamilyIO::loadRfamFromLocalFile_preSEED` to be called by `rfco.pl` so it doesn't try to check-out `SEEDSCORES` and `SEEDTBLOUT` which do not yet exist.
   2. run `rfsearch.pl` to get new `TBLOUT`, `REVTBLOUT` and `SEEDTBLOUT` files
