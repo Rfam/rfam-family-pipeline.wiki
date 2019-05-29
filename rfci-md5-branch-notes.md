@@ -38,7 +38,7 @@
   3. At what point do we merge the `rfci-md5` branch with `master`?
   4. How do we make sure RfamLive is not screwed up? At what point do I stop testing on Rfam-dev?
 
-### TODO list from 5/29 slack call
+### TODO list from 5/28/19 slack call
 - step 1: Eric runs >=1 existing family rfco/rfsearch/rfmake/rfci on rfci-md5 branch and his environment
 - step 2: Anton runs >=1 existing family on Anton and Ioanna's environment with rfci-seed branch and also
           tries to build a family (IS THIS STEP NECESSARY?)
