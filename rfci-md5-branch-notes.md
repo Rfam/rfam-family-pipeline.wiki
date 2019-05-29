@@ -37,3 +37,12 @@
   2. I think it makes sense to test it all out by updating a few families all the way, before embarking on all families. This will require using the `loadRfamFromLocalFile_preSEED` for those test families, and then removing it to test `rfco.pl` after the update.
   3. At what point do we merge the `rfci-md5` branch with `master`?
   4. How do we make sure RfamLive is not screwed up? At what point do I stop testing on Rfam-dev?
+
+### TODO list from 5/29 slack call
+- step 1: Eric runs >=1 existing family rfco/rfsearch/rfmake/rfci on rfci-md5 branch and his environment
+- step 2: Anton runs >=1 existing family on Anton and Ioanna's environment with rfci-seed branch and also
+          tries to build a family (IS THIS STEP NECESSARY?)
+- step 3: Ioanna merge rfci-md5 branch into master (also possibly merges rfam-cloud)
+- step 4: Eric runs >= 1 existing family rfco/rfsearch/rfmake/rfci with new master
+- step 5: Anton runs >= 1 existing and >=1 new family rfco/rfsearch/rfmake/rfci with new master
+- step 6: Ioanna runs all existing families rfco/rfsearch/rfmake/rfci
