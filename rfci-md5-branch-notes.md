@@ -66,13 +66,16 @@
   $ cd RFXXXXX; rfsearch.pl > rfsearch.out
   # or 
   $ cd RFXXXXX; bsub -q research-rh7 -J RF03000 -o /dev/null -e RF03000.err "rfsearch.pl > rfsearch.out"
-  # after `rfsearch.pl` finishes:
+  # after rfsearch.pl finishes, run enforce current GA threshold in DESC with rfmake.pl
   $ rfmake.pl
   # to enforce current threshold in `DESC`
   $ svn add SEEDTBLOUT SEEDSCORES
   $ cd ..; rfci.pl -preseed RFXXXXX
-  # The `-preseed` option makes `rfci.pl` use a temporary subroutine (`FamilyIO::loadRfamFromSVN_preSEED()` 
-  # which calls `FamilyIO::loadRfamFromLocalFile_preSEED`) that does not expect `SEEDTBLOUT` and `SEEDSCORES`
-  # to be in the SVN repo yet (which they won't be since we are about to add them with this call to `rfci.pl`)
+  # The -preseed option makes rfci.pl use a temporary subroutine 
+  # (FamilyIO::loadRfamFromSVN_preSEED() which calls 
+  # FamilyIO::loadRfamFromLocalFile_preSEED) that does not expect 
+  # SEEDTBLOUT and SEEDSCORES to be in the SVN repo yet (which they
+  # won't be since we are about to add them with this call to rfci.pl)
+  #
   # Run RfamLive queries from above and make sure output matches/differs as expected.
 ```  
