@@ -65,7 +65,7 @@
   $ rfco.pl RFXXXXX
   $ cd RFXXXXX; rfsearch.pl > rfsearch.out
   # or 
-  $ cd RFXXXXX; bsub -q research-rh7 -J RF03000 -o /dev/null -e RF03000.err "rfsearch.pl > rfsearch.out"
+  $ cd RFXXXXX; bsub -q research-rh7 -J RFXXXXX -o /dev/null -e RFXXXXX.err "rfsearch.pl > rfsearch.out"
   # after rfsearch.pl finishes, run enforce current GA threshold in DESC with rfmake.pl
   $ rfmake.pl
   # to enforce current threshold in `DESC`
