@@ -53,18 +53,28 @@
   - make sure your `RFAM_CONFIG` environment variable points to a copy with `SEEDTBLOUT` and `SEEDSCORES` added to `files->family_file` list
 
   - connect to RfamLive and run these 4 queries (TODO: improve these queries) and save the output to a file:
-    * 1. select * from seed_region where rfam_acc = "RFXXXXX";
-    * 2. select s.rfam_acc, s.rfamseq_acc, r.ncbi_id  from seed_region s join rfamseq r on r.rfamseq_acc = s.rfamseq_acc where s.rfam_acc = "RFXXXXX";
-    * 3. select s.rfam_acc, s.rfamseq_acc, t.ncbi_id, t.align_display_name from seed_region s join rfamseq r on r.rfamseq_acc = s.rfamseq_acc join taxonomy t on t.ncbi_id = r.ncbi_id where s.rfam_acc = "RFXXXXX";
-    * 4. select s.rfam_acc, c.seq_start, c.seq_end, c.type, r.rfamseq_acc, r.ncbi_id, c.rnacentral_id from seed_region s join rfamseq r on r.rfamseq_acc = s.rfamseq_acc join rnacentral_matches c on c.rfamseq_acc = r.rfamseq_acc where s.rfam_acc = "RFXXXXX";
+    * `select * from seed_region where rfam_acc = "RFXXXXX";`
+    * `select s.rfam_acc, s.rfamseq_acc, r.ncbi_id  from seed_region s join rfamseq r on r.rfamseq_acc = s.rfamseq_acc where s.rfam_acc = "RFXXXXX";`
+    * `select s.rfam_acc, s.rfamseq_acc, t.ncbi_id, t.align_display_name from seed_region s join rfamseq r on r.rfamseq_acc = s.rfamseq_acc join taxonomy t on t.ncbi_id = r.ncbi_id where s.rfam_acc = "RFXXXXX";`
+    * `select s.rfam_acc, c.seq_start, c.seq_end, c.type, r.rfamseq_acc, r.ncbi_id, c.rnacentral_id from seed_region s join rfamseq r on r.rfamseq_acc = s.rfamseq_acc join rnacentral_matches c on c.rfamseq_acc = r.rfamseq_acc where s.rfam_acc = "RFXXXXX";`
 
   Run `rfco/rfsearch/rfmake/svn-add/rfci`:
+
   1. `rfco.pl RFXXXXX`
-  2. `cd RFXXXXX; rfsearch.pl > rfsearch.out` or `cd RFXXXXX; bsub -q research-rh7 -J RF03000 -o /dev/null -e RF03000.err "rfsearch.pl > rfsearch.out"`
+
+  2. `cd RFXXXXX; rfsearch.pl > rfsearch.out` 
+or 
+`cd RFXXXXX; bsub -q research-rh7 -J RF03000 -o /dev/null -e RF03000.err "rfsearch.pl > rfsearch.out"`
+
   After `rfsearch.pl` finishes:
+
   3. `rfmake.pl` to enforce current threshold in `DESC`
+
   4. `svn add SEEDTBLOUT SEEDSCORES`
+
   5. `cd ..; rfci.pl -preseed RFXXXXX`
+
   The `-preseed` option makes `rfci.pl` use a temporary subroutine (`FamilyIO::loadRfamFromSVN_preSEED()` which calls `FamilyIO::loadRfamFromLocalFile_preSEED`) that does not expect `SEEDTBLOUT` and `SEEDSCORES` to be in the SVN repo yet (which they won't be since we are about to add them with this call to `rfci.pl`)
+
   6. Run RfamLive queries from above and make sure output matches/differs as expected.
   
