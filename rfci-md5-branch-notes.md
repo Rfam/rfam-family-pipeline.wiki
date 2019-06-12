@@ -79,3 +79,6 @@
   #
   # Run RfamLive queries from above and make sure output matches/differs as expected.
 ```  
+### Code to change after all families have been updated to 'independent seed' paradigm
+1. Remove `FamilyIO::loadRfamFromSVN_preSEED()` and `FamilyIO::loadRfamFromLocalFile_preSEED` subroutines and calls (in `rfci.pl` and `jiffies/update_seed_region_for_family.pl`
+2. THIS LIST MAY NOT BE COMPLETE
