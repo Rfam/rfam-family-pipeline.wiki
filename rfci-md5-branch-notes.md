@@ -54,11 +54,22 @@
 
   - connect to RfamLive and run these 4 queries (TODO: improve these queries) and save the output to a file:
 ```bash
-   $ mysql --user rfamro --host mysql-rfam-live.ebi.ac.uk --port 4445 --database rfam_live
-   $ select * from seed_region where rfam_acc = "RFXXXXX";
-   $ select s.rfam_acc, s.rfamseq_acc, r.ncbi_id  from seed_region s join rfamseq r on r.rfamseq_acc = s.rfamseq_acc where s.rfam_acc = "RFXXXXX";
-   $ select s.rfam_acc, s.rfamseq_acc, t.ncbi_id, t.align_display_name from seed_region s join rfamseq r on r.rfamseq_acc = s.rfamseq_acc join taxonomy t on t.ncbi_id = r.ncbi_id where s.rfam_acc = "RFXXXXX";
-   $ select s.rfam_acc, c.seq_start, c.seq_end, c.type, r.rfamseq_acc, r.ncbi_id, c.rnacentral_id from seed_region s join rfamseq r on r.rfamseq_acc = s.rfamseq_acc join rnacentral_matches c on c.rfamseq_acc = r.rfamseq_acc where s.rfam_acc = "RFXXXXX";
+   #!/bin/bash
+if [ $# -eq 0 ]; then
+    echo "usage: run-mysql.sh <rfam-accession>"
+    exit 1
+fi
+# seed_region query 1
+mysql --user rfamro --host mysql-rfam-live.ebi.ac.uk --port 4445 --database rfam_live -B -e "select * from seed_region where rfam_acc = \"$1\";" > $1.sr.mysql.txt
+# rfamseq query 1
+mysql --user rfamro --host mysql-rfam-live.ebi.ac.uk --port 4445 --database rfam_live -B -e "select s.rfam_acc, s.rfamseq_acc, r.ncbi_id  from seed_region s join rfamseq r on r.rfamseq_acc = s.rfamseq_\
+acc where s.rfam_acc = \"$1\";" > $1.rs.mysql.txt
+# taxonomy query 1
+mysql --user rfamro --host mysql-rfam-live.ebi.ac.uk --port 4445 --database rfam_live -B -e "select s.rfam_acc, s.rfamseq_acc, t.ncbi_id, t.align_display_name from seed_region s join rfamseq r on r.rfa\
+mseq_acc = s.rfamseq_acc join taxonomy t on t.ncbi_id = r.ncbi_id where s.rfam_acc = \"$1\";" > $1.tx.mysql.txt
+# rnacentral_matches query 1
+mysql --user rfamro --host mysql-rfam-live.ebi.ac.uk --port 4445 --database rfam_live -B -e "select s.rfam_acc, c.seq_start, c.seq_end, c.type, r.rfamseq_acc, r.ncbi_id, c.rnacentral_id from seed_regio\
+n s join rfamseq r on r.rfamseq_acc = s.rfamseq_acc join rnacentral_matches c on c.rfamseq_acc = r.rfamseq_acc where s.rfam_acc = \"$1\"" > $1.rc.mysql.txt
 ```
   Run `rfco/rfsearch/rfmake/svn-add/rfci`:
 ```bash
