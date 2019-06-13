@@ -52,7 +52,7 @@
   - Eric's local md5 branch is here: `/homes/nawrocki/src/rfam-family-pipeline` (it's possible I have some local files that have not been added to the git repo that you may need to copy over)
   - make sure your `RFAM_CONFIG` environment variable points to a copy with `SEEDTBLOUT` and `SEEDSCORES` added to `files->family_file` list (Eric's `rfam.conf` and `rfam_local.conf` he used to successfully check in families are in this dir: `/nfs/production/xfam/users/nawrocki/notebook/19_0318_rfam_seedoutlist/`)
   - Choose a family RFXXXXX to update
-  - connect to RfamLive and run the following shell script that executes 4 MySQL queries with a command like `sh sql.sh RFXXXXX` (TODO: improve these queries):
+  - connect to RfamLive and run the following shell script (`/nfs/production/xfam/users/nawrocki/notebook/19_0318_rfam_seedoutlist/testing/20190529/run-mysql.sh`) that executes 4 MySQL queries with a command like `sh run-mysql.sh RFXXXXX` (TODO: improve these queries):
 ```bash
 #!/bin/bash
 if [ $# -eq 0 ]; then
