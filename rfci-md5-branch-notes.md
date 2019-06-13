@@ -48,7 +48,6 @@
 - step 6: Ioanna runs all existing families rfco/rfsearch/rfmake/rfci
 
 ### Instructions for updating a family (started 06/02/19):
-  Preliminary
   - make sure you are using rfci-md5 branch (`which rfco.pl` should return path to local copy of rfci-md5 branch)
   - make sure your `RFAM_CONFIG` environment variable points to a copy with `SEEDTBLOUT` and `SEEDSCORES` added to `files->family_file` list
 
