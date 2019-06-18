@@ -7,5 +7,4 @@
 * RF01271 SS_cons2 removed
 * RF00857 Ioanna requested, GA change
 * RF00210 RF added
-
-* RF01879 PENDING (not yet updated) SEED seq quasi-in GenBank (AABR05027448.1)
+* RF01879 SS_cons2 removed, lncRNA - basepairs removed
