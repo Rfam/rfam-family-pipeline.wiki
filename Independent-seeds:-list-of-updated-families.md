@@ -12,4 +12,4 @@
 Models to add once new code stabilizes
 * Group I intron models from GISSD
 * archaeal Group I intron models
-* Franz Lang's 5S mitochondrial model (fig 2A 
+* Franz Lang's 5S mitochondrial model (fig 2A https://academic.oup.com/nar/article/42/22/13764/2411797)
