@@ -8,3 +8,8 @@
 * RF00857 Ioanna requested, GA change
 * RF00210 RF added
 * RF01879 SS_cons2 removed, lncRNA - basepairs removed
+
+Models to add once new code stabilizes
+* Group I intron models from GISSD
+* archaeal Group I intron models
+* Franz Lang's 5S mitochondrial model (fig 2A 
