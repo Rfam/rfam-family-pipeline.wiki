@@ -52,6 +52,7 @@
   - Eric's local md5 branch is here: `/homes/nawrocki/src/rfam-family-pipeline` (it's possible I have some local files that have not been added to the git repo that you may need to copy over)
   - make sure your `RFAM_CONFIG` environment variable points to a copy with `SEEDTBLOUT` and `SEEDSCORES` added to `files->family_file` list (Eric's `rfam.conf` and `rfam_local.conf` he used to successfully check in families are in this dir: `/nfs/production/xfam/users/nawrocki/notebook/19_0318_rfam_seedoutlist/`)
   - Choose a family RFXXXXX to update
+  - checkout the family and move into that directory: `rfco.pl RFXXXXX; cd RFXXXXX;`
   - connect to RfamLive and run the following shell script (`/nfs/production/xfam/users/nawrocki/notebook/19_0318_rfam_seedoutlist/testing/20190529/run-mysql.sh`) that executes 4 MySQL queries with a command like `sh run-mysql.sh RFXXXXX` (TODO: improve these queries):
 ```bash
 #!/bin/bash
@@ -68,17 +69,16 @@ mysql --user rfamro --host mysql-rfam-live.ebi.ac.uk --port 4445 --database rfam
 # rnacentral_matches query 1
 mysql --user rfamro --host mysql-rfam-live.ebi.ac.uk --port 4445 --database rfam_live -B -e "select s.rfam_acc, c.seq_start, c.seq_end, c.type, r.rfamseq_acc, r.ncbi_id, c.rnacentral_id from seed_region s join rfamseq r on r.rfamseq_acc = s.rfamseq_acc join rnacentral_matches c on c.rfamseq_acc = r.rfamseq_acc where s.rfam_acc = \"$1\"" > $1.rc.mysql.txt
 ```
-  Run `rfco/rfsearch/rfmake/svn-add/rfci`:
+  Run `rfsearch/rfmake/svn-add/rfci` from within the checked out family dir:
 ```bash
-  $ rfco.pl RFXXXXX
-  $ cd RFXXXXX; rfsearch.pl > rfsearch.out
+  $ rfsearch.pl > rfsearch.out
   # or 
-  $ cd RFXXXXX; bsub -q research-rh7 -J RFXXXXX -o /dev/null -e RFXXXXX.err "rfsearch.pl > rfsearch.out"
+  $ bsub -q research-rh7 -J RFXXXXX -o /dev/null -e RFXXXXX.err "rfsearch.pl > rfsearch.out"
   # after rfsearch.pl finishes, run enforce current GA threshold in DESC with rfmake.pl
   $ rfmake.pl
   # to enforce current threshold in `DESC`
   $ svn add SEEDTBLOUT SEEDSCORES
-  $ cd ..; rfci.pl -preseed RFXXXXX
+  $ cd ..; rfci.pl -m "Updates family to independent seed paradigm" -preseed RFXXXXX
   # The -preseed option makes rfci.pl use a temporary subroutine 
   # (FamilyIO::loadRfamFromSVN_preSEED() which calls 
   # FamilyIO::loadRfamFromLocalFile_preSEED) that does not expect 
