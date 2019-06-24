@@ -11,6 +11,7 @@
 * RF00628 Raised threshold, added reference, fixed RNA type typo
 * RF02853 Fixed RNA type typo
 * RF02701 Fixed RNA type typo
+* RF00064 Fixed RNA type typo
 
 Models to add once new code stabilizes
 * Group I intron models from GISSD
