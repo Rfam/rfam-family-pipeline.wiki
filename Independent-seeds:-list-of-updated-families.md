@@ -8,6 +8,7 @@
 * RF00857 Ioanna requested, GA change
 * RF00210 RF added
 * RF01879 SS_cons2 removed, lncRNA - basepairs removed
+* RF00628 Raised threshold, added reference, fixed RNA type typo
 
 Models to add once new code stabilizes
 * Group I intron models from GISSD
