@@ -12,6 +12,10 @@
 * RF02853 Fixed RNA type typo
 * RF02701 Fixed RNA type typo
 * RF00064 Fixed RNA type typo
+* RF00182 Coronavirus updates
+* RF00165 Coronavirus updates
+* RF00164 Coronavirus updates
+
 
 Models to add once new code stabilizes
 * Group I intron models from GISSD
