@@ -15,6 +15,7 @@
 * RF00182 Coronavirus updates
 * RF00165 Coronavirus updates
 * RF00164 Coronavirus updates
+* RF00507 Coronavirus updates
 
 
 Models to add once new code stabilizes
